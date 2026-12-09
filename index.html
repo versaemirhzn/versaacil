@@ -22,13 +22,19 @@
     font-family:"Archivo","Segoe UI",Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
 
   /* Sahne 1080px yüksekliğe göre tasarlandı; pencereye göre ölçeklenip ekranı boşluksuz doldurur */
-  #sahne{position:absolute;top:0;left:0;transform-origin:0 0;display:flex;gap:24px;padding:24px;
+  #sahne{position:absolute;top:0;left:0;transform-origin:0 0;overflow:hidden;display:flex;padding:24px;
     background:radial-gradient(120% 80% at 0% 0%, var(--gece-2), var(--gece) 60%)}
 
   /* ================= SOL SÜTUN ================= */
-  .sol{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px;padding:8px 8px 8px 4px}
+  .sol{flex:none;overflow:hidden;margin-right:24px;display:flex;flex-direction:column;padding:8px 8px 8px 4px}
+  /* Eski TV tarayıcıları için 'gap' yerine kenar boşlukları */
+  .sol > * + *{margin-top:18px}
+  .ust > * + *{margin-left:14px}
+  .hekim > * + *{margin-top:12px}
+  #secici > * + *{margin-left:22px}
+  #secici button > * + *{margin-top:10px}
 
-  .ust{display:flex;gap:14px;align-items:stretch}
+  .ust{display:flex;align-items:stretch;flex:none}
   .logo{flex:1;min-width:0;background:#fff;border-radius:14px;padding:10px 14px;display:flex;justify-content:center;align-items:center}
   .logo img{height:66px;max-width:100%;object-fit:contain;display:block}
   .tabela{display:flex}
@@ -55,10 +61,10 @@
   @keyframes tara{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
 
   /* Nöbetçi hekim */
-  .hekim{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:12px;
+  .hekim{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;
     border-top:2px solid rgba(255,255,255,.1);padding-top:16px}
   .hekim small{font-size:32px;font-weight:600;color:var(--monitor);letter-spacing:.5px}
-  .foto{flex:1;min-height:0;aspect-ratio:4/5;width:auto;max-width:100%;border-radius:18px;overflow:hidden;
+  .foto{flex:1 1 0;min-height:0;width:300px;border-radius:18px;overflow:hidden;
     background:#1B355E;box-shadow:0 20px 40px rgba(0,0,0,.35), 0 0 0 4px rgba(255,255,255,.08)}
   .foto img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
   #doktor-adi{font-size:58px;font-weight:750;font-stretch:92%;line-height:1.05;text-align:center}
@@ -71,18 +77,22 @@
   #ecz-frame{position:absolute;top:0;left:0;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
 
   /* ================= KUMANDA ÇEKMECESİ ================= */
-  #secici{position:absolute;left:0;right:0;bottom:0;padding:26px 40px 30px;display:flex;justify-content:center;gap:22px;
+  #secici{position:absolute;left:0;right:0;bottom:0;padding:26px 40px 30px;display:flex;justify-content:center;
     background:linear-gradient(180deg,rgba(10,31,61,0),rgba(10,31,61,.96) 28%);
     transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
   #secici.acik,#secici:hover{transform:none}
   #secici button{font:inherit;color:#fff;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14);
-    border-radius:16px;padding:12px;width:220px;display:flex;flex-direction:column;align-items:center;gap:10px;
+    border-radius:16px;padding:12px;width:220px;display:flex;flex-direction:column;align-items:center;
     cursor:pointer;transition:transform .2s, border-color .2s, background .2s}
   #secici button img{width:120px;height:150px;object-fit:cover;object-position:top;border-radius:10px;display:block}
   #secici button span{font-size:22px;font-weight:600;text-align:center;line-height:1.15}
   #secici button.aktif{border-color:var(--acil);background:rgba(224,49,59,.16)}
   #secici button.odak,#secici button:hover{transform:translateY(-8px) scale(1.06);border-color:var(--monitor);background:rgba(91,200,255,.14)}
 
+  /* Ekran ayarı modu: sahnenin kenarı sarı çerçeveyle gösterilir */
+  #ayar{display:none;position:fixed;z-index:10;left:50%;top:40%;transform:translateX(-50%);background:#FFD166;color:#0A1F3D;font:700 28px/1.3 'Segoe UI',Arial,sans-serif;padding:16px 26px;border-radius:12px;white-space:nowrap}
+  .ayarda #ayar{display:block}
+  .ayarda #sahne{outline:8px solid #FFD166;outline-offset:-8px}
   @media (prefers-reduced-motion: reduce){
     .ekg .tarama,#saat .iki,.degisti{animation:none}
     #secici{transition:none}
@@ -90,6 +100,7 @@
 </style>
 </head>
 <body>
+<div id="ayar"></div>
 <div id="sahne">
 
   <div class="sol">
@@ -147,18 +158,48 @@ const eczane = document.getElementById("eczane");
 frame.width = ECZ_W; frame.height = ECZ_H;
 
 /* ---- Ekrana sığdır: eczane panosu tam yükseklik, oran korunur ---- */
-function sigdir(){
-  const s = innerHeight / 1080;
-  const W = innerWidth / s, H = 1080;
+let ayar = parseFloat(localStorage.getItem("ekranAyar")) || 1;   // kumandayla ayarlanan ekran boyutu
+function ekranBoyutu(){
+  const vv = window.visualViewport;
+  const w = Math.min(innerWidth, document.documentElement.clientWidth || innerWidth, vv ? vv.width : innerWidth);
+  const h = Math.min(innerHeight, document.documentElement.clientHeight || innerHeight, vv ? vv.height : innerHeight);
+  return [w*ayar, h*ayar];
+}
+const sol = document.querySelector(".sol");
+const foto = document.querySelector(".foto");
+const adEl = document.getElementById("doktor-adi");
+function yerlestir(olcek){
+  const [ew, eh] = ekranBoyutu();
+  const s = eh / 1080 * olcek;
+  const W = ew / s, H = 1080;
   sahne.style.width = W + "px";
   sahne.style.height = H + "px";
-  sahne.style.transform = `scale(${s})`;
+  sahne.style.transform = "scale(" + s + ")";
+  // Eczane panosu: tam yükseklik, oran korunur
   const kH = H - 48;
   const k = Math.min(kH / ECZ_H, (W - 72 - SOL_EN_AZ) / ECZ_W);
   eczane.style.width = ECZ_W*k + "px";
   eczane.style.height = ECZ_H*k + "px";
   eczane.style.alignSelf = "center";
-  frame.style.transform = `scale(${k})`;
+  frame.style.transform = "scale(" + k + ")";
+  // Sol sütun: kalan genişlik (sabit hesap, eski tarayıcılarda da taşmaz)
+  const solW = W - 48 - 24 - ECZ_W*k;
+  sol.style.width = solW + "px";
+  // Doktor fotoğrafı: 4:5 oran, sütuna sığacak kadar
+  foto.style.width = "10px";
+  const fh = foto.clientHeight;
+  foto.style.width = Math.max(10, Math.min(solW - 20, fh * 0.8)) + "px";
+  return [ew, eh];
+}
+// Otomatik sığdır: bir şey ekran dışına taşıyorsa sayfayı adım adım küçült
+function sigdir(){
+  let olcek = 1;
+  for (let i = 0; i < 20; i++){
+    const [ew, eh] = yerlestir(olcek);
+    const r1 = eczane.getBoundingClientRect(), r2 = adEl.getBoundingClientRect();
+    if (r1.right <= ew + 1 && r1.bottom <= eh + 1 && r2.bottom <= eh + 1) break;
+    olcek -= 0.02;
+  }
 }
 function eczYukle(){ frame.src = ECZ_URL; }
 
@@ -196,6 +237,7 @@ function doktorSec(b){
   localStorage.setItem("selectedDoctor", b.dataset.ad);
   localStorage.setItem("doctorPhoto", b.dataset.foto);
   doktorGoster(b.dataset.ad, b.dataset.foto, true);
+  sigdir();   // isim uzunluğu değişince yeniden sığdır
 }
 butonlar.forEach(b => b.onclick = () => { doktorSec(b); cubukKapat(); });
 doktorGoster(localStorage.getItem("selectedDoctor"), localStorage.getItem("doctorPhoto"), false);
@@ -215,9 +257,27 @@ function cubukAc(){
   clearTimeout(kapatSayac); kapatSayac = setTimeout(cubukKapat, 10000);
 }
 function cubukKapat(){ secici.classList.remove("acik"); butonlar.forEach(b => b.classList.remove("odak")); }
+/* ---- EKRAN AYARI (TV görüntüyü kesiyorsa) ----
+   0 tuşu: ayar modunu açar.  SOL: küçült  SAĞ: büyüt  OK: kaydet ve çık */
+const ayarKutu = document.getElementById("ayar");
+let ayarModu = false;
+function ayarGoster(){ ayarKutu.textContent = `Ekran ayarı: %${Math.round(ayar*100)}   ◀ küçült   ▶ büyüt   OK kaydet`; }
+addEventListener("keydown", e => {
+  const k = e.key, c = e.keyCode;
+  if (!ayarModu && (k === "0" || c === 48 || c === 96)){ ayarModu = true; document.body.classList.add("ayarda"); ayarGoster(); e.preventDefault(); e.stopImmediatePropagation(); return; }
+  if (!ayarModu) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  if (k === "ArrowLeft" || c === 37) ayar = Math.max(.6, +(ayar - .01).toFixed(2));
+  else if (k === "ArrowRight" || c === 39) ayar = Math.min(1, +(ayar + .01).toFixed(2));
+  else if (k === "Enter" || c === 13 || k === "0" || k === "Escape" || k === "Backspace" || c === 461 || c === 10009){
+    localStorage.setItem("ekranAyar", ayar); ayarModu = false; document.body.classList.remove("ayarda"); return;
+  }
+  ayarGoster(); sigdir();
+}, true);
+
 addEventListener("keydown", e => {
   const k = e.key, c = e.keyCode, acik = secici.classList.contains("acik");
-  if (k >= "1" && k <= "9"){ const b = butonlar[+k-1]; if (b){ doktorSec(b); cubukKapat(); } return; }
+  if (k >= "1" && k <= "9" && !ayarModu){ const b = butonlar[+k-1]; if (b){ doktorSec(b); cubukKapat(); } return; }
   if (k === "ArrowDown" || c === 40){ cubukAc(); e.preventDefault(); return; }
   if (!acik) return;
   if (k === "ArrowRight" || c === 39){ odak = (odak+1) % butonlar.length; cubukAc(); e.preventDefault(); }
@@ -228,6 +288,11 @@ addEventListener("keydown", e => {
 
 /* ---- Başlat ---- */
 addEventListener("resize", sigdir);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);   // font yüklenince yeniden ölç
+setTimeout(sigdir, 3000);
+if (window.visualViewport) visualViewport.addEventListener("resize", sigdir);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);   // font yüklenince yeniden ölç
+setTimeout(sigdir, 3000);
 sigdir();
 eczYukle();
 saatGuncelle();
