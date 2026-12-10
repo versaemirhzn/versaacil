@@ -11,11 +11,9 @@
   :root{
     --gece:#0A1F3D;      /* zemin: hastane laciverti */
     --gece-2:#102A50;
-    --mavi:#2F6FDB;      /* logo mavisi */
     --monitor:#5BC8FF;   /* EKG çizgisi */
     --acil:#E0313B;      /* acil kırmızısı */
-    --kagit:#F5F7FA;
-    --gri:#8A9BB4;
+    --gri:#5F7391;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:100%;height:100%;overflow:hidden;background:var(--gece);
@@ -40,7 +38,6 @@
   .tabela{display:flex}
   .tabela b{background:var(--acil);font-weight:850;font-size:50px;letter-spacing:5px;line-height:1;
     padding:0 20px;border-radius:14px;font-stretch:105%;display:flex;align-items:center}
-  .tabela span{font-size:54px;font-weight:650;color:#fff;line-height:1}
 
   /* Saat: dar ve uzun, monitör ekranı gibi */
   .saat-blok{position:relative;padding:10px 0 0;
@@ -71,10 +68,26 @@
   .degisti{animation:gecis .6s cubic-bezier(.2,.7,.2,1)}
   @keyframes gecis{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 
-  /* ================= ECZANE PANOSU ================= */
-  .eczane{flex:none;position:relative;background:#fff;border-radius:18px;overflow:hidden;
-    box-shadow:0 30px 60px rgba(0,0,0,.35), 0 0 0 6px rgba(255,255,255,.06)}
-  #ecz-frame{position:absolute;top:0;left:0;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
+  /* ================= NÖBETÇİ ECZANELER (Nevşehir Merkez) ================= */
+  .eczane{flex:1;min-width:0;display:flex;flex-direction:column;background:#fff;color:var(--gece);
+    border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35), 0 0 0 6px rgba(255,255,255,.06)}
+  .ecz-baslik{flex:none;background:var(--gece-2);padding:26px 40px 24px;border-bottom:6px solid var(--acil)}
+  .ecz-baslik h2{font-size:58px;font-weight:800;font-stretch:96%;line-height:1.05;color:#fff}
+  .ecz-baslik p{font-size:30px;font-weight:500;color:#C9D6EA;margin-top:8px}
+  #ecz-liste{flex:1;min-height:0;display:flex;flex-direction:column;font-size:10px}
+  .ecz-kart{flex:1 1 0;min-height:0;overflow:hidden;display:flex;align-items:center;padding:0 40px}
+  .ecz-kart + .ecz-kart{border-top:3px solid #D9E2EE}
+  .ecz-kart:nth-child(even){background:#F2F6FB}
+  .e-rozet{flex:none;width:13em;height:13em;border-radius:2.2em;background:var(--acil);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:1em;font-weight:900;margin-right:44px}
+  .e-rozet span{font-size:8.6em;line-height:1;font-stretch:90%}
+  .e-bilgi{flex:1;min-width:0}
+  .e-bilgi > * + *{margin-top:.9em}
+  .e-ad{font-size:7em;font-weight:800;font-stretch:94%;line-height:1.02}
+  .e-tel{font-size:6.6em;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--acil);letter-spacing:.02em}
+  .e-adres{font-size:3.8em;font-weight:500;line-height:1.2;color:var(--gri)}
+  .ecz-mesaj{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 80px;
+    font-size:5em;font-weight:600;color:var(--gri);line-height:1.25}
 
   /* ================= KUMANDA ÇEKMECESİ ================= */
   #secici{position:absolute;left:0;right:0;bottom:0;padding:26px 40px 30px;display:flex;justify-content:center;
@@ -126,7 +139,11 @@
   </div>
 
   <div class="eczane" id="eczane">
-    <iframe id="ecz-frame" title="Nevşehir Merkez nöbetçi eczaneleri" scrolling="no" referrerpolicy="no-referrer"></iframe>
+    <div class="ecz-baslik">
+      <h2>Nöbetçi eczaneler, Nevşehir Merkez</h2>
+      <p id="ecz-aralik">&nbsp;</p>
+    </div>
+    <div id="ecz-liste"></div>
   </div>
 
   <!-- ====== DOKTOR LİSTESİ ======
@@ -144,20 +161,16 @@
 
 <script>
 const LOGO = "https://www.versahastanesi.com.tr/assets/media/versahastanesi-logo.jpg";
-
-/* ====== ECZANE AYARLARI ====== */
-const ECZ_URL = "https://www.eczaneler.gen.tr/iframe.php?lokasyon=1543"; // 1543 = Nevşehir Merkez
-const ECZ_W = 400;        // sitenin tablo genişliği (sabit 400px)
-const ECZ_H = 312;        // 2 eczanelik tablonun yüksekliği
-const SOL_EN_AZ = 580;    // sol sütunun en az genişliği
-const ECZ_YENILE_DK = 10;
+const SOL_GENISLIK = 600;      // sol sütunun genişliği
+const ECZ_YENILE_DK = 10;      // nobetci.json dosyasını kaç dakikada bir tekrar oku
 
 const sahne  = document.getElementById("sahne");
-const frame  = document.getElementById("ecz-frame");
 const eczane = document.getElementById("eczane");
-frame.width = ECZ_W; frame.height = ECZ_H;
+const sol    = document.querySelector(".sol");
+const foto   = document.querySelector(".foto");
+const adEl   = document.getElementById("doktor-adi");
 
-/* ---- Ekrana sığdır: eczane panosu tam yükseklik, oran korunur ---- */
+/* ---- Ekrana sığdır ---- */
 let ayar = parseFloat(localStorage.getItem("ekranAyar")) || 1;   // kumandayla ayarlanan ekran boyutu
 function ekranBoyutu(){
   const vv = window.visualViewport;
@@ -165,30 +178,17 @@ function ekranBoyutu(){
   const h = Math.min(innerHeight, document.documentElement.clientHeight || innerHeight, vv ? vv.height : innerHeight);
   return [w*ayar, h*ayar];
 }
-const sol = document.querySelector(".sol");
-const foto = document.querySelector(".foto");
-const adEl = document.getElementById("doktor-adi");
 function yerlestir(olcek){
   const [ew, eh] = ekranBoyutu();
   const s = eh / 1080 * olcek;
-  const W = ew / s, H = 1080;
-  sahne.style.width = W + "px";
-  sahne.style.height = H + "px";
+  sahne.style.width = (ew / s) + "px";
+  sahne.style.height = "1080px";
   sahne.style.transform = "scale(" + s + ")";
-  // Eczane panosu: tam yükseklik, oran korunur
-  const kH = H - 48;
-  const k = Math.min(kH / ECZ_H, (W - 72 - SOL_EN_AZ) / ECZ_W);
-  eczane.style.width = ECZ_W*k + "px";
-  eczane.style.height = ECZ_H*k + "px";
-  eczane.style.alignSelf = "center";
-  frame.style.transform = "scale(" + k + ")";
-  // Sol sütun: kalan genişlik (sabit hesap, eski tarayıcılarda da taşmaz)
-  const solW = W - 48 - 24 - ECZ_W*k;
-  sol.style.width = solW + "px";
+  sol.style.width = SOL_GENISLIK + "px";
   // Doktor fotoğrafı: 4:5 oran, sütuna sığacak kadar
   foto.style.width = "10px";
-  const fh = foto.clientHeight;
-  foto.style.width = Math.max(10, Math.min(solW - 20, fh * 0.8)) + "px";
+  foto.style.width = Math.max(10, Math.min(SOL_GENISLIK - 36, foto.clientHeight * 0.8)) + "px";
+  eczSigdir();
   return [ew, eh];
 }
 // Otomatik sığdır: bir şey ekran dışına taşıyorsa sayfayı adım adım küçült
@@ -201,34 +201,90 @@ function sigdir(){
     olcek -= 0.02;
   }
 }
-function eczYukle(){ frame.src = ECZ_URL; }
 
-/* ---- Saat / tarih ---- */
+/* ---- Nöbetçi eczaneler (nobetci.json, Eczacı Odası'ndan GitHub Actions ile her saat güncellenir) ---- */
 const gunler = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
 const aylar  = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
-let sonGun = null, sonDakika = null;
+const iki = n => String(n).padStart(2, "0");
+const gunStr = d => d.getFullYear() + "-" + iki(d.getMonth()+1) + "-" + iki(d.getDate());
+const gunAy = d => d.getDate() + " " + aylar[d.getMonth()] + " " + gunler[d.getDay()];
+
+// Nöbet günü: sabah 08:30'a kadar bir önceki günün nöbeti sürer
+function nobetGunu(){ return new Date(Date.now() - 8.5*3600*1000); }
+
+let veri = null, gosterilenGun = null;
+try { veri = JSON.parse(localStorage.getItem("nobetciVeri")); } catch(e){}
+
+function eczCiz(){
+  const gun = nobetGunu(), anahtar = gunStr(gun);
+  const liste = veri && veri.gunler && veri.gunler[anahtar];
+  const yarin = new Date(gun.getTime() + 86400000);
+  document.getElementById("ecz-aralik").textContent =
+    gunAy(gun) + " akşamından " + gunAy(yarin) + " sabahına kadar";
+  const kutu = document.getElementById("ecz-liste");
+  kutu.innerHTML = "";
+  if (!liste || !liste.length){
+    const m = document.createElement("div");
+    m.className = "ecz-mesaj";
+    m.textContent = "Nöbetçi eczane listesi güncelleniyor. Güncel liste için Nevşehir Eczacı Odası'na bakınız.";
+    kutu.appendChild(m);
+  } else {
+    liste.forEach(e => {
+      const k = document.createElement("div");
+      k.className = "ecz-kart";
+      k.innerHTML = '<div class="e-rozet"><span>E</span></div><div class="e-bilgi"><div class="e-ad"></div><div class="e-tel"></div><div class="e-adres"></div></div>';
+      k.querySelector(".e-ad").textContent = e.ad;
+      k.querySelector(".e-tel").textContent = e.telefon;
+      k.querySelector(".e-adres").textContent = e.adres;
+      kutu.appendChild(k);
+    });
+  }
+  gosterilenGun = anahtar;
+  sigdir();
+}
+// Kartlara sığmayan uzun adres olursa yazıları küçült
+function eczSigdir(){
+  const kutu = document.getElementById("ecz-liste");
+  let boyut = 10;
+  kutu.style.fontSize = boyut + "px";
+  for (let i = 0; i < 25; i++){
+    const tasan = [].some.call(kutu.querySelectorAll(".ecz-kart"), k => k.scrollHeight > k.clientHeight + 1);
+    if (!tasan) break;
+    boyut -= 0.4; kutu.style.fontSize = boyut + "px";
+  }
+}
+function eczYukle(){
+  const x = new XMLHttpRequest();
+  x.open("GET", "nobetci.json?t=" + Date.now());
+  x.onload = function(){
+    if (x.status !== 200) return;
+    try { veri = JSON.parse(x.responseText); localStorage.setItem("nobetciVeri", x.responseText); } catch(e){ return; }
+    eczCiz();
+  };
+  x.send();
+}
+
+/* ---- Saat / tarih ---- */
+let sonDakika = null;
 function saatGuncelle(){
   const n = new Date();
   const dk = n.getHours()*60 + n.getMinutes();
   if (dk !== sonDakika){
-    document.getElementById("saat").innerHTML =
-      String(n.getHours()).padStart(2,"0") + '<span class="iki">:</span>' + String(n.getMinutes()).padStart(2,"0");
-    document.getElementById("tarih").textContent = `${n.getDate()} ${aylar[n.getMonth()]} ${n.getFullYear()}, ${gunler[n.getDay()]}`;
+    document.getElementById("saat").innerHTML = iki(n.getHours()) + '<span class="iki">:</span>' + iki(n.getMinutes());
+    document.getElementById("tarih").textContent = n.getDate() + " " + aylar[n.getMonth()] + " " + n.getFullYear() + ", " + gunler[n.getDay()];
     sonDakika = dk;
+    if (gunStr(nobetGunu()) !== gosterilenGun) eczCiz();   // sabah 08:30'da yeni nöbetçilere geç
   }
-  const gun = n.toDateString();
-  if (sonGun && sonGun !== gun) eczYukle();   // gün dönünce listeyi yenile
-  sonGun = gun;
 }
 
 /* ---- Doktor seçimi ---- */
 const secici = document.getElementById("secici");
-const butonlar = [...secici.querySelectorAll("button")];
-butonlar.forEach(b => b.innerHTML = `<img src="${b.dataset.foto}" alt=""><span>${b.dataset.ad}</span>`);
+const butonlar = [].slice.call(secici.querySelectorAll("button"));
+butonlar.forEach(b => b.innerHTML = '<img src="' + b.dataset.foto + '" alt=""><span>' + b.dataset.ad + '</span>');
 
-function doktorGoster(ad, foto, animasyon){
-  const img = document.getElementById("doktor-foto"), adEl = document.getElementById("doktor-adi");
-  img.src = foto || LOGO;
+function doktorGoster(ad, fotoUrl, animasyon){
+  const img = document.getElementById("doktor-foto");
+  img.src = fotoUrl || LOGO;
   adEl.textContent = ad || "Doktor seçilmedi";
   butonlar.forEach(b => b.classList.toggle("aktif", b.dataset.ad === ad));
   if (animasyon) [img.parentElement, adEl].forEach(el => { el.classList.remove("degisti"); void el.offsetWidth; el.classList.add("degisti"); });
@@ -257,11 +313,12 @@ function cubukAc(){
   clearTimeout(kapatSayac); kapatSayac = setTimeout(cubukKapat, 10000);
 }
 function cubukKapat(){ secici.classList.remove("acik"); butonlar.forEach(b => b.classList.remove("odak")); }
+
 /* ---- EKRAN AYARI (TV görüntüyü kesiyorsa) ----
    0 tuşu: ayar modunu açar.  SOL: küçült  SAĞ: büyüt  OK: kaydet ve çık */
 const ayarKutu = document.getElementById("ayar");
 let ayarModu = false;
-function ayarGoster(){ ayarKutu.textContent = `Ekran ayarı: %${Math.round(ayar*100)}   ◀ küçült   ▶ büyüt   OK kaydet`; }
+function ayarGoster(){ ayarKutu.textContent = "Ekran ayarı: %" + Math.round(ayar*100) + "   ◀ küçült   ▶ büyüt   OK kaydet"; }
 addEventListener("keydown", e => {
   const k = e.key, c = e.keyCode;
   if (!ayarModu && (k === "0" || c === 48 || c === 96)){ ayarModu = true; document.body.classList.add("ayarda"); ayarGoster(); e.preventDefault(); e.stopImmediatePropagation(); return; }
@@ -288,13 +345,11 @@ addEventListener("keydown", e => {
 
 /* ---- Başlat ---- */
 addEventListener("resize", sigdir);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);   // font yüklenince yeniden ölç
-setTimeout(sigdir, 3000);
 if (window.visualViewport) visualViewport.addEventListener("resize", sigdir);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);   // font yüklenince yeniden ölç
 setTimeout(sigdir, 3000);
-sigdir();
-eczYukle();
+eczCiz();          // önce kayıtlı (önbellekteki) listeyi göster
+eczYukle();        // sonra güncelini oku
 saatGuncelle();
 setInterval(saatGuncelle, 1000);
 setInterval(eczYukle, ECZ_YENILE_DK*60*1000);
