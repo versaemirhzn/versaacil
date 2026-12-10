@@ -1,0 +1,66 @@
+{
+  "kaynak": "https://eczaciodasi.org/nkart/nevsehir/nobetkarti",
+  "ilce": "Merkez",
+  "gunler": {
+    "2026-12-09": [
+      {
+        "ad": "Yolgösteren Eczanesi",
+        "adres": "Güzelyurt Mah. Ürgüp Cad.No:41",
+        "telefon": "0384 212 37 79"
+      },
+      {
+        "ad": "Ulukuş Eczanesi",
+        "adres": "Emek Mah. Kadirak Sok. No:11/A",
+        "telefon": "0384 213 19 10"
+      }
+    ],
+    "2026-12-10": [
+      {
+        "ad": "Kadıoglu Eczanesi",
+        "adres": "15 Temmuz Mah.Sıhhat Sok. A Blok No:25/D",
+        "telefon": "0384 215 32 10"
+      },
+      {
+        "ad": "Nurçin Yetişir Eczanesi",
+        "adres": "Cevher Dudayev Mahallesi Hacı Bektaş Veli Bulvarı No9a",
+        "telefon": "0554 250 55 02"
+      }
+    ],
+    "2026-12-11": [
+      {
+        "ad": "Yavuz Eczanesi",
+        "adres": "Nar Aşağı Mah. Hastane Cad.No:8/4",
+        "telefon": "0384 215 29 00"
+      },
+      {
+        "ad": "Derman Eczanesi",
+        "adres": "Yenı Kayserı Cad.No:16/D Nevsehır",
+        "telefon": "0384 214 02 05"
+      }
+    ],
+    "2026-12-12": [
+      {
+        "ad": "Eylül Eczanesi",
+        "adres": "Nar Aşağı Mahalle Hastane Caddesi No:1/8",
+        "telefon": "0384 215 22 80"
+      },
+      {
+        "ad": "Çınar Eczanesi",
+        "adres": "",
+        "telefon": "0384 212 45 55"
+      }
+    ],
+    "2026-12-13": [
+      {
+        "ad": "Açıkgöz Eczanesi",
+        "adres": "Hastane Cad.Modern İşhanı.No:25 Nevsehır",
+        "telefon": "0384 212 41 98"
+      },
+      {
+        "ad": "Kusçu Eczanesi",
+        "adres": "2000 Evler Mah. Belediye Dükkanları No:9/2",
+        "telefon": "0384 214 17 33"
+      }
+    ]
+  }
+}
