@@ -27,39 +27,71 @@ function metinCoz(buf) {
   catch { return new TextDecoder("windows-1254").decode(buf); }
 }
 
+function kartCoz(html, beklenenBaslik) {
+  const baslik = /class="baslik"[^>]*>([\s\S]*?)<\/div>/.exec(html);
+  if (!baslik || !temizle(baslik[1]).toLocaleUpperCase("tr").includes(beklenenBaslik))
+    throw new Error("kart başlığındaki tarih beklenenle uyuşmuyor");
+  const liste = [];
+  for (const b of html.split('<div class="eczane">').slice(1)) {
+    const ad = /<div class="adi">([\s\S]*?)<\/div>/.exec(b);
+    const adres = /<div class="adres">([^<]*)<\/div>/.exec(b);
+    const tel = /TEL:<\/b>([^<]*)</.exec(b);
+    const ilce = /<div class="tel">([^<]*)<\/div>/.exec(b);
+    if (!ad || !ilce) continue;
+    if (temizle(ilce[1]).toLocaleUpperCase("tr") !== "MERKEZ") continue;   // sadece Merkez
+    liste.push({ ad: baslikHarfi(temizle(ad[1])), adres: adres ? baslikHarfi(temizle(adres[1])) : "", telefon: tel ? temizle(tel[1]) : "" });
+  }
+  return liste;
+}
+
+function siteCoz(html, tarih) {
+  const [y, a, g] = tarih.split("-");
+  const liste = [];
+  for (const b of html.split('class="col-md-12 nobetci"').slice(1)) {
+    const ad = /<h4 class="tred"><strong>(.*?)<\/strong>/s.exec(b);
+    const ilce = /fa-arrow-right[^>]*><\/i>\s*([^<]+)<br/.exec(b);
+    if (!ad || !ilce) continue;
+    if (temizle(ilce[1]).toLocaleUpperCase("tr") !== "MERKEZ") continue;   // sadece Merkez
+    if (!ad[1].includes(`${g}.${a}.${y}`)) throw new Error("sayfadaki tarih beklenenle uyuşmuyor");
+    const adres = /fa-home[^>]*><\/i>\s*([^<]*)/.exec(b);
+    const tel = /<a\s+href="tel:[^"]*">([^<]*)<\/a>/.exec(b);
+    liste.push({
+      ad: baslikHarfi(temizle(ad[1]).replace(/\s*-\s*\d{2}\.\d{2}\.\d{4}\s*$/, "")),
+      adres: adres ? baslikHarfi(temizle(adres[1])) : "",
+      telefon: tel ? temizle(tel[1]) : "",
+    });
+  }
+  return liste;
+}
+
+// Kaynaklar sırayla denenir; biri açılmazsa (ör. yurt dışı erişim engeli) diğerine geçilir.
+const KAYNAKLAR = [
+  { ad: "Eczacı Odası nöbet kartı", url: "https://eczaciodasi.org/nkart/nevsehir/nobetkarti", alan: "tarihk", dugme: "KART YAZDIR", coz: kartCoz },
+  { ad: "Nevşehir Eczacı Odası sitesi", url: "https://www.nevsehireo.org.tr/nobetci-eczaneler", alan: "tarih1", dugme: "NÖBET GÖSTER", coz: (h, t) => siteCoz(h, t) },
+];
+
 async function gunuOku(tarih) {
   const [y, a, g] = tarih.split("-").map(Number);
-  const beklenenBaslik = `${g} ${AYLAR[a - 1]} ${y}`;   // kartın başlığında bu tarih yazmalı
-  for (let deneme = 1; deneme <= 3; deneme++) {
-    try {
-      const yanit = await fetch(KAYNAK, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ tarihk: tarih, ilce: ILCE_MERKEZ, gnr: "KART YAZDIR" }),
-      });
-      if (!yanit.ok) throw new Error("HTTP " + yanit.status);
-      const html = metinCoz(new Uint8Array(await yanit.arrayBuffer()));
-      const baslik = /class="baslik"[^>]*>([\s\S]*?)<\/div>/.exec(html);
-      if (!baslik || !temizle(baslik[1]).toLocaleUpperCase("tr").includes(beklenenBaslik))
-        throw new Error("kart başlığındaki tarih beklenenle uyuşmuyor");
-      const liste = [];
-      for (const b of html.split('<div class="eczane">').slice(1)) {
-        const ad = /<div class="adi">([\s\S]*?)<\/div>/.exec(b);
-        const adres = /<div class="adres">([^<]*)<\/div>/.exec(b);
-        const tel = /TEL:<\/b>([^<]*)</.exec(b);
-        const ilce = /<div class="tel">([^<]*)<\/div>/.exec(b);
-        if (!ad || !ilce) continue;
-        if (temizle(ilce[1]).toLocaleUpperCase("tr") !== "MERKEZ") continue;   // sadece Merkez
-        liste.push({
-          ad: baslikHarfi(temizle(ad[1])),
-          adres: adres ? baslikHarfi(temizle(adres[1])) : "",
-          telefon: tel ? temizle(tel[1]) : "",
+  const beklenenBaslik = `${g} ${AYLAR[a - 1]} ${y}`;
+  for (const k of KAYNAKLAR) {
+    for (let deneme = 1; deneme <= 2; deneme++) {
+      try {
+        const yanit = await fetch(k.url, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "Mozilla/5.0 (compatible; nobetci-bot)" },
+          body: new URLSearchParams({ [k.alan]: tarih, ilce: ILCE_MERKEZ, gnr: k.dugme }),
+          signal: AbortSignal.timeout(15000),
         });
+        if (!yanit.ok) throw new Error("HTTP " + yanit.status);
+        const html = metinCoz(new Uint8Array(await yanit.arrayBuffer()));
+        const liste = k.coz(html, k.coz === kartCoz ? beklenenBaslik : tarih);
+        if (liste.length > 0) return liste;
+        throw new Error("listede Merkez eczanesi bulunamadı");
+      } catch (e) {
+        const neden = e.cause ? ` [${e.cause.code || e.cause.message}]` : "";
+        console.error(`${tarih} | ${k.ad} | deneme ${deneme}: ${e.message}${neden}`);
+        await new Promise((r) => setTimeout(r, 2000));
       }
-      return liste;
-    } catch (e) {
-      console.error(`${tarih} okunamadı (deneme ${deneme}): ${e.message}`);
-      await new Promise((r) => setTimeout(r, 3000 * deneme));
     }
   }
   return null;
