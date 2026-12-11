@@ -2,18 +2,6 @@
   "kaynak": "https://eczaciodasi.org/nkart/nevsehir/nobetkarti",
   "ilce": "Merkez",
   "gunler": {
-    "2026-12-09": [
-      {
-        "ad": "Yolgösteren Eczanesi",
-        "adres": "Güzelyurt Mah. Ürgüp Cad.No:41",
-        "telefon": "0384 212 37 79"
-      },
-      {
-        "ad": "Ulukuş Eczanesi",
-        "adres": "Emek Mah. Kadirak Sok. No:11/A",
-        "telefon": "0384 213 19 10"
-      }
-    ],
     "2026-12-10": [
       {
         "ad": "Kadıoglu Eczanesi",
@@ -52,14 +40,26 @@
     ],
     "2026-12-13": [
       {
-        "ad": "Kusçu Eczanesi",
-        "adres": "2000 Evler Mah. Belediye Dükkanları No:9/2",
-        "telefon": "0384 214 17 33"
-      },
-      {
         "ad": "Açıkgöz Eczanesi",
         "adres": "Hastane Cad.Modern İşhanı.No:25 Nevsehır",
         "telefon": "0384 212 41 98"
+      },
+      {
+        "ad": "Kusçu Eczanesi",
+        "adres": "2000 Evler Mah. Belediye Dükkanları No:9/2",
+        "telefon": "0384 214 17 33"
+      }
+    ],
+    "2026-12-14": [
+      {
+        "ad": "Şen Eczanesi",
+        "adres": "Camicedit Mah. Atatürk Bulvarı No:9/A",
+        "telefon": "0384 213 05 57"
+      },
+      {
+        "ad": "Bezeyen Eczanesi",
+        "adres": "Nar Aşağı Mah. Hastane Cad.No:1/7 Nevsehır",
+        "telefon": "0384 215 22 71"
       }
     ]
   }
