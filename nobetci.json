@@ -16,14 +16,14 @@
     ],
     "2026-12-10": [
       {
-        "ad": "Nurçin Yetişir Eczanesi",
-        "adres": "Cevher Dudayev Mahallesi Hacı Bektaş Veli Bulvarı No9a",
-        "telefon": "0554 250 55 02"
-      },
-      {
         "ad": "Kadıoglu Eczanesi",
         "adres": "15 Temmuz Mah.Sıhhat Sok. A Blok No:25/D",
         "telefon": "0384 215 32 10"
+      },
+      {
+        "ad": "Nurçin Yetişir Eczanesi",
+        "adres": "Cevher Dudayev Mahallesi Hacı Bektaş Veli Bulvarı No9a",
+        "telefon": "0554 250 55 02"
       }
     ],
     "2026-12-11": [
