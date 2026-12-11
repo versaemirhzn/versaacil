@@ -52,14 +52,14 @@
     ],
     "2026-12-14": [
       {
-        "ad": "Şen Eczanesi",
-        "adres": "Camicedit Mah. Atatürk Bulvarı No:9/A",
-        "telefon": "0384 213 05 57"
-      },
-      {
         "ad": "Bezeyen Eczanesi",
         "adres": "Nar Aşağı Mah. Hastane Cad.No:1/7 Nevsehır",
         "telefon": "0384 215 22 71"
+      },
+      {
+        "ad": "Şen Eczanesi",
+        "adres": "Camicedit Mah. Atatürk Bulvarı No:9/A",
+        "telefon": "0384 213 05 57"
       }
     ]
   }
