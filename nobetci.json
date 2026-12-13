@@ -2,18 +2,6 @@
   "kaynak": "https://eczaciodasi.org/nkart/nevsehir/nobetkarti",
   "ilce": "Merkez",
   "gunler": {
-    "2026-12-11": [
-      {
-        "ad": "Yavuz Eczanesi",
-        "adres": "Nar Aşağı Mah. Hastane Cad.No:8/4",
-        "telefon": "0384 215 29 00"
-      },
-      {
-        "ad": "Derman Eczanesi",
-        "adres": "Yenı Kayserı Cad.No:16/D Nevsehır",
-        "telefon": "0384 214 02 05"
-      }
-    ],
     "2026-12-12": [
       {
         "ad": "Eylül Eczanesi",
@@ -28,14 +16,14 @@
     ],
     "2026-12-13": [
       {
-        "ad": "Kusçu Eczanesi",
-        "adres": "2000 Evler Mah. Belediye Dükkanları No:9/2",
-        "telefon": "0384 214 17 33"
-      },
-      {
         "ad": "Açıkgöz Eczanesi",
         "adres": "Hastane Cad.Modern İşhanı.No:25 Nevsehır",
         "telefon": "0384 212 41 98"
+      },
+      {
+        "ad": "Kusçu Eczanesi",
+        "adres": "2000 Evler Mah. Belediye Dükkanları No:9/2",
+        "telefon": "0384 214 17 33"
       }
     ],
     "2026-12-14": [
@@ -60,6 +48,18 @@
         "ad": "Uzer Eczanesi",
         "adres": "Yenı Mah.Kayserı Cad.No:7/D Nevsehır",
         "telefon": "0384 212 30 00"
+      }
+    ],
+    "2026-12-16": [
+      {
+        "ad": "Onur Eczanesi",
+        "adres": "Kayserı Cad.Beyazsaray Apartmanı Altıno:22/E",
+        "telefon": "0384 212 50 73"
+      },
+      {
+        "ad": "Buket Eczanesi",
+        "adres": "Nar Aşağı Mah. Hastane Caddesi No:1",
+        "telefon": "0384 215 19 75"
       }
     ]
   }
