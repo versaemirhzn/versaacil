@@ -16,14 +16,14 @@
     ],
     "2026-12-16": [
       {
-        "ad": "Onur Eczanesi",
-        "adres": "Kayserı Cad.Beyazsaray Apartmanı Altıno:22/E",
-        "telefon": "0384 212 50 73"
-      },
-      {
         "ad": "Buket Eczanesi",
         "adres": "Nar Aşağı Mah. Hastane Caddesi No:1",
         "telefon": "0384 215 19 75"
+      },
+      {
+        "ad": "Onur Eczanesi",
+        "adres": "Kayserı Cad.Beyazsaray Apartmanı Altıno:22/E",
+        "telefon": "0384 212 50 73"
       }
     ],
     "2026-12-17": [
