@@ -40,14 +40,14 @@
     ],
     "2026-12-19": [
       {
-        "ad": "Kusçu Eczanesi",
-        "adres": "2000 Evler Mah. Belediye Dükkanları No:9/2",
-        "telefon": "0384 214 17 33"
-      },
-      {
         "ad": "Bahadır Eczanesi",
         "adres": "350 Evler Mah. Gedik Sok. No:1a",
         "telefon": "0384 213 60 50"
+      },
+      {
+        "ad": "Kusçu Eczanesi",
+        "adres": "2000 Evler Mah. Belediye Dükkanları No:9/2",
+        "telefon": "0384 214 17 33"
       }
     ],
     "2026-12-20": [
