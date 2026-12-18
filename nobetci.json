@@ -16,14 +16,14 @@
     ],
     "2026-12-18": [
       {
-        "ad": "Melda Eczanesi",
-        "adres": "",
-        "telefon": "0384 213 33 38"
-      },
-      {
         "ad": "Akün Eczanesi",
         "adres": "Lale Cad. Mıhçılar İş Merkezi",
         "telefon": "0384 214 31 31"
+      },
+      {
+        "ad": "Melda Eczanesi",
+        "adres": "",
+        "telefon": "0384 213 33 38"
       }
     ],
     "2026-12-19": [
@@ -52,14 +52,14 @@
     ],
     "2026-12-21": [
       {
-        "ad": "Gül Eczanesi",
-        "adres": "",
-        "telefon": "0384 212 00 34"
-      },
-      {
         "ad": "Sarlak Eczanesi",
         "adres": "15 Temmuz Mah. Şifa Cad. No:19/Z03",
         "telefon": "0384 215 05 60"
+      },
+      {
+        "ad": "Gül Eczanesi",
+        "adres": "",
+        "telefon": "0384 212 00 34"
       }
     ]
   }
