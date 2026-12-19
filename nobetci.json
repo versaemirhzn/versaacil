@@ -40,14 +40,14 @@
     ],
     "2026-12-20": [
       {
-        "ad": "Uzer Eczanesi",
-        "adres": "Yenı Mah.Kayserı Cad.No:7/D Nevsehır",
-        "telefon": "0384 212 30 00"
-      },
-      {
         "ad": "Eylül Eczanesi",
         "adres": "Nar Aşağı Mahalle Hastane Caddesi No:1/8",
         "telefon": "0384 215 22 80"
+      },
+      {
+        "ad": "Uzer Eczanesi",
+        "adres": "Yenı Mah.Kayserı Cad.No:7/D Nevsehır",
+        "telefon": "0384 212 30 00"
       }
     ],
     "2026-12-21": [
