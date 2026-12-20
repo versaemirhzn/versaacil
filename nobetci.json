@@ -40,26 +40,26 @@
     ],
     "2026-12-22": [
       {
-        "ad": "Ceran Eczanesi",
-        "adres": "15 Temmuz Mah.Sıhhat Sok. No:37/A Nevsehır",
-        "telefon": "0384 215 15 14"
-      },
-      {
         "ad": "Gencer Eczanesi",
         "adres": "Lale Cad. Çekirdekçiler İş Hanı No:25",
         "telefon": "0384 213 40 38"
+      },
+      {
+        "ad": "Ceran Eczanesi",
+        "adres": "15 Temmuz Mah.Sıhhat Sok. No:37/A Nevsehır",
+        "telefon": "0384 215 15 14"
       }
     ],
     "2026-12-23": [
       {
-        "ad": "Dörtkol Eczanesi",
-        "adres": "İbrahimpaşa Mah. Eski Sanayi Meydanı No:16 Nevsehır",
-        "telefon": "0384 214 30 31"
-      },
-      {
         "ad": "Kusçu Eczanesi",
         "adres": "2000 Evler Mah. Belediye Dükkanları No:9/2",
         "telefon": "0384 214 17 33"
+      },
+      {
+        "ad": "Dörtkol Eczanesi",
+        "adres": "İbrahimpaşa Mah. Eski Sanayi Meydanı No:16 Nevsehır",
+        "telefon": "0384 214 30 31"
       }
     ]
   }
