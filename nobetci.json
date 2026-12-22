@@ -49,6 +49,18 @@
         "adres": "15 Temmuz Mah. Şifa Cad.No:15-Z05",
         "telefon": "0384 215 40 44"
       }
+    ],
+    "2026-12-25": [
+      {
+        "ad": "Eylül Eczanesi",
+        "adres": "Nar Aşağı Mahalle Hastane Caddesi No:1/8",
+        "telefon": "0384 215 22 80"
+      },
+      {
+        "ad": "Aydın Eczanesi",
+        "adres": "Cevher Dudayev Mah. Vatan Cad. No:2/E Rabia Boyacı Asm Ve Kosgeb Karşısı Nevşehir",
+        "telefon": "0530 171 50 99"
+      }
     ]
   }
 }
