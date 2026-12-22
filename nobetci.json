@@ -16,14 +16,14 @@
     ],
     "2026-12-22": [
       {
-        "ad": "Gencer Eczanesi",
-        "adres": "Lale Cad. Çekirdekçiler İş Hanı No:25",
-        "telefon": "0384 213 40 38"
-      },
-      {
         "ad": "Ceran Eczanesi",
         "adres": "15 Temmuz Mah.Sıhhat Sok. No:37/A Nevsehır",
         "telefon": "0384 215 15 14"
+      },
+      {
+        "ad": "Gencer Eczanesi",
+        "adres": "Lale Cad. Çekirdekçiler İş Hanı No:25",
+        "telefon": "0384 213 40 38"
       }
     ],
     "2026-12-23": [
@@ -52,14 +52,14 @@
     ],
     "2026-12-25": [
       {
-        "ad": "Eylül Eczanesi",
-        "adres": "Nar Aşağı Mahalle Hastane Caddesi No:1/8",
-        "telefon": "0384 215 22 80"
-      },
-      {
         "ad": "Aydın Eczanesi",
         "adres": "Cevher Dudayev Mah. Vatan Cad. No:2/E Rabia Boyacı Asm Ve Kosgeb Karşısı Nevşehir",
         "telefon": "0530 171 50 99"
+      },
+      {
+        "ad": "Eylül Eczanesi",
+        "adres": "Nar Aşağı Mahalle Hastane Caddesi No:1/8",
+        "telefon": "0384 215 22 80"
       }
     ]
   }
