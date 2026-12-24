@@ -16,14 +16,14 @@
     ],
     "2026-12-24": [
       {
-        "ad": "Kübra Eczanesi",
-        "adres": "Eski Sanayi Meydanı.No:10/B Nevsehır",
-        "telefon": "0384 212 25 55"
-      },
-      {
         "ad": "Merve Eczanesi",
         "adres": "15 Temmuz Mah. Şifa Cad.No:15-Z05",
         "telefon": "0384 215 40 44"
+      },
+      {
+        "ad": "Kübra Eczanesi",
+        "adres": "Eski Sanayi Meydanı.No:10/B Nevsehır",
+        "telefon": "0384 212 25 55"
       }
     ],
     "2026-12-25": [
@@ -40,14 +40,14 @@
     ],
     "2026-12-26": [
       {
-        "ad": "Tutkun Eczanesi",
-        "adres": "Mehmet Akif Ersoy Mah.Yavuz Sultan Selim Cad. No:199/C",
-        "telefon": "0501 600 50 50"
-      },
-      {
         "ad": "Ceran Eczanesi",
         "adres": "15 Temmuz Mah.Sıhhat Sok. No:37/A Nevsehır",
         "telefon": "0384 215 15 14"
+      },
+      {
+        "ad": "Tutkun Eczanesi",
+        "adres": "Mehmet Akif Ersoy Mah.Yavuz Sultan Selim Cad. No:199/C",
+        "telefon": "0501 600 50 50"
       }
     ],
     "2026-12-27": [
