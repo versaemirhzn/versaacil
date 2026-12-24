@@ -28,26 +28,26 @@
     ],
     "2026-12-25": [
       {
-        "ad": "Eylül Eczanesi",
-        "adres": "Nar Aşağı Mahalle Hastane Caddesi No:1/8",
-        "telefon": "0384 215 22 80"
-      },
-      {
         "ad": "Aydın Eczanesi",
         "adres": "Cevher Dudayev Mah. Vatan Cad. No:2/E Rabia Boyacı Asm Ve Kosgeb Karşısı Nevşehir",
         "telefon": "0530 171 50 99"
+      },
+      {
+        "ad": "Eylül Eczanesi",
+        "adres": "Nar Aşağı Mahalle Hastane Caddesi No:1/8",
+        "telefon": "0384 215 22 80"
       }
     ],
     "2026-12-26": [
       {
-        "ad": "Ceran Eczanesi",
-        "adres": "15 Temmuz Mah.Sıhhat Sok. No:37/A Nevsehır",
-        "telefon": "0384 215 15 14"
-      },
-      {
         "ad": "Tutkun Eczanesi",
         "adres": "Mehmet Akif Ersoy Mah.Yavuz Sultan Selim Cad. No:199/C",
         "telefon": "0501 600 50 50"
+      },
+      {
+        "ad": "Ceran Eczanesi",
+        "adres": "15 Temmuz Mah.Sıhhat Sok. No:37/A Nevsehır",
+        "telefon": "0384 215 15 14"
       }
     ],
     "2026-12-27": [
