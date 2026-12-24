@@ -2,18 +2,6 @@
   "kaynak": "https://eczaciodasi.org/nkart/nevsehir/nobetkarti",
   "ilce": "Merkez",
   "gunler": {
-    "2026-12-22": [
-      {
-        "ad": "Ceran Eczanesi",
-        "adres": "15 Temmuz Mah.Sıhhat Sok. No:37/A Nevsehır",
-        "telefon": "0384 215 15 14"
-      },
-      {
-        "ad": "Gencer Eczanesi",
-        "adres": "Lale Cad. Çekirdekçiler İş Hanı No:25",
-        "telefon": "0384 213 40 38"
-      }
-    ],
     "2026-12-23": [
       {
         "ad": "Dörtkol Eczanesi",
@@ -28,26 +16,26 @@
     ],
     "2026-12-24": [
       {
-        "ad": "Merve Eczanesi",
-        "adres": "15 Temmuz Mah. Şifa Cad.No:15-Z05",
-        "telefon": "0384 215 40 44"
-      },
-      {
         "ad": "Kübra Eczanesi",
         "adres": "Eski Sanayi Meydanı.No:10/B Nevsehır",
         "telefon": "0384 212 25 55"
+      },
+      {
+        "ad": "Merve Eczanesi",
+        "adres": "15 Temmuz Mah. Şifa Cad.No:15-Z05",
+        "telefon": "0384 215 40 44"
       }
     ],
     "2026-12-25": [
       {
-        "ad": "Aydın Eczanesi",
-        "adres": "Cevher Dudayev Mah. Vatan Cad. No:2/E Rabia Boyacı Asm Ve Kosgeb Karşısı Nevşehir",
-        "telefon": "0530 171 50 99"
-      },
-      {
         "ad": "Eylül Eczanesi",
         "adres": "Nar Aşağı Mahalle Hastane Caddesi No:1/8",
         "telefon": "0384 215 22 80"
+      },
+      {
+        "ad": "Aydın Eczanesi",
+        "adres": "Cevher Dudayev Mah. Vatan Cad. No:2/E Rabia Boyacı Asm Ve Kosgeb Karşısı Nevşehir",
+        "telefon": "0530 171 50 99"
       }
     ],
     "2026-12-26": [
@@ -60,6 +48,18 @@
         "ad": "Tutkun Eczanesi",
         "adres": "Mehmet Akif Ersoy Mah.Yavuz Sultan Selim Cad. No:199/C",
         "telefon": "0501 600 50 50"
+      }
+    ],
+    "2026-12-27": [
+      {
+        "ad": "Saygın Eczanesi",
+        "adres": "15 Temmuz Mah.Şifa Cad. No:15/10xd",
+        "telefon": "0384 215 41 41"
+      },
+      {
+        "ad": "Şen Eczanesi",
+        "adres": "Camicedit Mah. Atatürk Bulvarı No:9/A",
+        "telefon": "0384 213 05 57"
       }
     ]
   }
