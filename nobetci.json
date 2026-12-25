@@ -2,28 +2,16 @@
   "kaynak": "https://eczaciodasi.org/nkart/nevsehir/nobetkarti",
   "ilce": "Merkez",
   "gunler": {
-    "2026-12-23": [
-      {
-        "ad": "Dörtkol Eczanesi",
-        "adres": "İbrahimpaşa Mah. Eski Sanayi Meydanı No:16 Nevsehır",
-        "telefon": "0384 214 30 31"
-      },
-      {
-        "ad": "Kusçu Eczanesi",
-        "adres": "2000 Evler Mah. Belediye Dükkanları No:9/2",
-        "telefon": "0384 214 17 33"
-      }
-    ],
     "2026-12-24": [
-      {
-        "ad": "Merve Eczanesi",
-        "adres": "15 Temmuz Mah. Şifa Cad.No:15-Z05",
-        "telefon": "0384 215 40 44"
-      },
       {
         "ad": "Kübra Eczanesi",
         "adres": "Eski Sanayi Meydanı.No:10/B Nevsehır",
         "telefon": "0384 212 25 55"
+      },
+      {
+        "ad": "Merve Eczanesi",
+        "adres": "15 Temmuz Mah. Şifa Cad.No:15-Z05",
+        "telefon": "0384 215 40 44"
       }
     ],
     "2026-12-25": [
@@ -60,6 +48,18 @@
         "ad": "Şen Eczanesi",
         "adres": "Camicedit Mah. Atatürk Bulvarı No:9/A",
         "telefon": "0384 213 05 57"
+      }
+    ],
+    "2026-12-28": [
+      {
+        "ad": "Göreme Eczanesi",
+        "adres": "",
+        "telefon": "0384 215 05 35"
+      },
+      {
+        "ad": "Huzur Eczanesi",
+        "adres": "Cevher Dudayev Mah. Vatan Cad. No:2/D Rabia Boyacı Asm Ve Ahiler Kalkınma Ajansı Karşısı",
+        "telefon": "0535 743 48 50"
       }
     ]
   }
