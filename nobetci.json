@@ -28,26 +28,26 @@
     ],
     "2026-12-28": [
       {
-        "ad": "Huzur Eczanesi",
-        "adres": "Cevher Dudayev Mah. Vatan Cad. No:2/D Rabia Boyacı Asm Ve Ahiler Kalkınma Ajansı Karşısı",
-        "telefon": "0535 743 48 50"
-      },
-      {
         "ad": "Göreme Eczanesi",
         "adres": "",
         "telefon": "0384 215 05 35"
+      },
+      {
+        "ad": "Huzur Eczanesi",
+        "adres": "Cevher Dudayev Mah. Vatan Cad. No:2/D Rabia Boyacı Asm Ve Ahiler Kalkınma Ajansı Karşısı",
+        "telefon": "0535 743 48 50"
       }
     ],
     "2026-12-29": [
       {
-        "ad": "Çınar Eczanesi",
-        "adres": "",
-        "telefon": "0384 212 45 55"
-      },
-      {
         "ad": "Özlem Eczanesi",
         "adres": "15 Temmuz Mah. Şifa Cad.No:15/Z01",
         "telefon": "0384 215 20 25"
+      },
+      {
+        "ad": "Çınar Eczanesi",
+        "adres": "",
+        "telefon": "0384 212 45 55"
       }
     ],
     "2026-12-30": [
