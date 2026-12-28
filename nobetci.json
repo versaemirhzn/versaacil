@@ -4,14 +4,14 @@
   "gunler": {
     "2026-12-27": [
       {
-        "ad": "Şen Eczanesi",
-        "adres": "Camicedit Mah. Atatürk Bulvarı No:9/A",
-        "telefon": "0384 213 05 57"
-      },
-      {
         "ad": "Saygın Eczanesi",
         "adres": "15 Temmuz Mah.Şifa Cad. No:15/10xd",
         "telefon": "0384 215 41 41"
+      },
+      {
+        "ad": "Şen Eczanesi",
+        "adres": "Camicedit Mah. Atatürk Bulvarı No:9/A",
+        "telefon": "0384 213 05 57"
       }
     ],
     "2026-12-28": [
@@ -28,38 +28,38 @@
     ],
     "2026-12-29": [
       {
-        "ad": "Çınar Eczanesi",
-        "adres": "",
-        "telefon": "0384 212 45 55"
-      },
-      {
         "ad": "Özlem Eczanesi",
         "adres": "15 Temmuz Mah. Şifa Cad.No:15/Z01",
         "telefon": "0384 215 20 25"
+      },
+      {
+        "ad": "Çınar Eczanesi",
+        "adres": "",
+        "telefon": "0384 212 45 55"
       }
     ],
     "2026-12-30": [
       {
-        "ad": "Bahadır Eczanesi",
-        "adres": "350 Evler Mah. Gedik Sok. No:1a",
-        "telefon": "0384 213 60 50"
-      },
-      {
         "ad": "İpek Eczanesi",
         "adres": "",
         "telefon": "0384 213 00 38"
+      },
+      {
+        "ad": "Bahadır Eczanesi",
+        "adres": "350 Evler Mah. Gedik Sok. No:1a",
+        "telefon": "0384 213 60 50"
       }
     ],
     "2026-12-31": [
       {
-        "ad": "Tutkun Eczanesi",
-        "adres": "Mehmet Akif Ersoy Mah.Yavuz Sultan Selim Cad. No:199/C",
-        "telefon": "0501 600 50 50"
-      },
-      {
         "ad": "Gülşad Eczanesi",
         "adres": "15 Temmuz Mah. Şifa Cad. No:15/Z03",
         "telefon": "0384 215 01 01"
+      },
+      {
+        "ad": "Tutkun Eczanesi",
+        "adres": "Mehmet Akif Ersoy Mah.Yavuz Sultan Selim Cad. No:199/C",
+        "telefon": "0501 600 50 50"
       }
     ]
   }
