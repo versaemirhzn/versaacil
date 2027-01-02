@@ -34,7 +34,8 @@ function kartCoz(html, beklenenBaslik) {
   const liste = [];
   for (const b of html.split('<div class="eczane">').slice(1)) {
     const ad = /<div class="adi">([\s\S]*?)<\/div>/.exec(b);
-    const adres = /<div class="adres">([^<]*)<\/div>/.exec(b);
+    // Adres: eczane adı ile "TEL:" arasındaki her şey (uzun adreslerde kart <br> vb. kullanabiliyor)
+    const adres = /<div class="adi">[\s\S]*?<\/div>([\s\S]*?)TEL:/.exec(b);
     const tel = /TEL:<\/b>([^<]*)</.exec(b);
     const ilce = /<div class="tel">([^<]*)<\/div>/.exec(b);
     if (!ad || !ilce) continue;
@@ -53,7 +54,7 @@ function siteCoz(html, tarih) {
     if (!ad || !ilce) continue;
     if (temizle(ilce[1]).toLocaleUpperCase("tr") !== "MERKEZ") continue;   // sadece Merkez
     if (!ad[1].includes(`${g}.${a}.${y}`)) throw new Error("sayfadaki tarih beklenenle uyuşmuyor");
-    const adres = /fa-home[^>]*><\/i>\s*([^<]*)/.exec(b);
+    const adres = /fa-home[^>]*><\/i>([\s\S]*?)<i class=.fa fa-phone/.exec(b);
     const tel = /<a\s+href="tel:[^"]*">([^<]*)<\/a>/.exec(b);
     liste.push({
       ad: baslikHarfi(temizle(ad[1]).replace(/\s*-\s*\d{2}\.\d{2}\.\d{4}\s*$/, "")),
