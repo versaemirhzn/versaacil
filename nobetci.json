@@ -2,28 +2,64 @@
   "kaynak": "https://eczaciodasi.org/nkart/nevsehir/nobetkarti",
   "ilce": "Merkez",
   "gunler": {
-    "2026-12-30": [
+    "2027-01-01": [
       {
-        "ad": "İpek Eczanesi",
-        "adres": "",
-        "telefon": "0384 213 00 38"
+        "ad": "Bezeyen Eczanesi",
+        "adres": "Nar Aşağı Mah. Hastane Cad.No:1/7 Nevsehır",
+        "telefon": "0384 215 22 71"
       },
       {
-        "ad": "Bahadır Eczanesi",
-        "adres": "350 Evler Mah. Gedik Sok. No:1a",
-        "telefon": "0384 213 60 50"
+        "ad": "Gencer Eczanesi",
+        "adres": "Lale Cad. Çekirdekçiler İş Hanı No:25",
+        "telefon": "0384 213 40 38"
       }
     ],
-    "2026-12-31": [
+    "2027-01-02": [
       {
-        "ad": "Gülşad Eczanesi",
-        "adres": "15 Temmuz Mah. Şifa Cad. No:15/Z03",
-        "telefon": "0384 215 01 01"
+        "ad": "Sarlak Eczanesi",
+        "adres": "15 Temmuz Mah. Şifa Cad. No:19/Z03",
+        "telefon": "0384 215 05 60"
       },
       {
-        "ad": "Tutkun Eczanesi",
-        "adres": "Mehmet Akif Ersoy Mah.Yavuz Sultan Selim Cad. No:199/C",
-        "telefon": "0501 600 50 50"
+        "ad": "Ulukuş Eczanesi",
+        "adres": "Emek Mah. Kadirak Sok. No:11/A",
+        "telefon": "0384 213 19 10"
+      }
+    ],
+    "2027-01-03": [
+      {
+        "ad": "Onur Eczanesi",
+        "adres": "Kayserı Cad.Beyazsaray Apartmanı Altıno:22/E",
+        "telefon": "0384 212 50 73"
+      },
+      {
+        "ad": "Ceran Eczanesi",
+        "adres": "15 Temmuz Mah.Sıhhat Sok. No:37/A Nevsehır",
+        "telefon": "0384 215 15 14"
+      }
+    ],
+    "2027-01-04": [
+      {
+        "ad": "Uzer Eczanesi",
+        "adres": "Yenı Mah.Kayserı Cad.No:7/D Nevsehır",
+        "telefon": "0384 212 30 00"
+      },
+      {
+        "ad": "Gülce Eczanesi",
+        "adres": "Kocaçay Yolu 15 Temmuz Mah.Vefa Küçük Cad.No:39 Nalbantoğlu Avm Karşısı",
+        "telefon": "0384 215 50 15"
+      }
+    ],
+    "2027-01-05": [
+      {
+        "ad": "Defne Eczanesi",
+        "adres": "",
+        "telefon": "0542 140 45 00"
+      },
+      {
+        "ad": "Şen Eczanesi",
+        "adres": "Camicedit Mah. Atatürk Bulvarı No:9/A",
+        "telefon": "0384 213 05 57"
       }
     ]
   }
