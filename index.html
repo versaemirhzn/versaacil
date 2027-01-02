@@ -93,7 +93,7 @@
   #secici{position:absolute;left:0;right:0;bottom:0;padding:26px 40px 30px;display:flex;justify-content:center;
     background:linear-gradient(180deg,rgba(10,31,61,0),rgba(10,31,61,.96) 28%);
     transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-  #secici.acik,#secici:hover{transform:none}
+  #secici.acik{transform:none}
   #secici button{font:inherit;color:#fff;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14);
     border-radius:16px;padding:12px;width:220px;display:flex;flex-direction:column;align-items:center;
     cursor:pointer;transition:transform .2s, border-color .2s, background .2s}
@@ -153,7 +153,6 @@
     <button data-ad="Dr. Şükrü ARDIÇ"    data-foto="https://www.versahastanesi.com.tr/assets/media/sukruardic_doktorLarge.jpg"></button>
     <button data-ad="Dr. Ali AĞCA"       data-foto="https://www.versahastanesi.com.tr/assets/media/dsc-0304-min_doktorLarge.jpg"></button>
     <button data-ad="Dr. Muhammed ÇELİK" data-foto="https://www.versahastanesi.com.tr/assets/media/dr-muhammed-celik_doktorLarge.jpg"></button>
-    <button data-ad="Dr. Fidan AKGÜN" data-foto="https://www.versahastanesi.com.tr/assets/media/drfidan-akgun_doktorLarge.jpg"></button>
     <!-- 5. doktor örneği (başındaki ve sonundaki yorum işaretlerini sil):
     <button data-ad="Dr. AD SOYAD" data-foto="FOTOĞRAF LİNKİ"></button>
     -->
@@ -313,7 +312,15 @@ function cubukAc(){
   secici.classList.add("acik"); odakGoster();
   clearTimeout(kapatSayac); kapatSayac = setTimeout(cubukKapat, 10000);
 }
-function cubukKapat(){ secici.classList.remove("acik"); butonlar.forEach(b => b.classList.remove("odak")); }
+function cubukKapat(){ clearTimeout(kapatSayac); secici.classList.remove("acik"); butonlar.forEach(b => b.classList.remove("odak")); }
+// Fare / dokunma: ekranın alt kısmına gelince açılır; imleç üstünde kalsa bile 10 sn hareketsizlikte kapanır
+function altBolge(y){ if (y > innerHeight * 0.85 || (secici.classList.contains("acik") && y > secici.getBoundingClientRect().top)) cubukAc(); }
+let sonX = null, sonY = null;
+addEventListener("mousemove", e => {
+  if (e.clientX === sonX && e.clientY === sonY) return;   // imleç kıpırdamadıysa sayma
+  sonX = e.clientX; sonY = e.clientY; altBolge(e.clientY);
+});
+addEventListener("touchstart", e => altBolge(e.touches[0].clientY));
 
 /* ---- EKRAN AYARI (TV görüntüyü kesiyorsa) ----
    0 tuşu: ayar modunu açar.  SOL: küçült  SAĞ: büyüt  OK: kaydet ve çık */
