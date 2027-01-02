@@ -78,7 +78,7 @@ async function gunuOku(tarih) {
       try {
         const yanit = await fetch(k.url, {
           method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": "Mozilla/5.0 (compatible; nobetci-bot)" },
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
           body: new URLSearchParams({ [k.alan]: tarih, ilce: ILCE_MERKEZ, gnr: k.dugme }),
           signal: AbortSignal.timeout(15000),
         });
