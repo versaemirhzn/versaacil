@@ -16,14 +16,14 @@
     ],
     "2027-01-02": [
       {
-        "ad": "Sarlak Eczanesi",
-        "adres": "15 Temmuz Mah. Şifa Cad. No:19/Z03",
-        "telefon": "0384 215 05 60"
-      },
-      {
         "ad": "Ulukuş Eczanesi",
         "adres": "Emek Mah. Kadirak Sok. No:11/A",
         "telefon": "0384 213 19 10"
+      },
+      {
+        "ad": "Sarlak Eczanesi",
+        "adres": "15 Temmuz Mah. Şifa Cad. No:19/Z03",
+        "telefon": "0384 215 05 60"
       }
     ],
     "2027-01-03": [
@@ -53,7 +53,7 @@
     "2027-01-05": [
       {
         "ad": "Defne Eczanesi",
-        "adres": "",
+        "adres": "Güzelyurt Mah. Sümbül Sok. No:18/A Özel Versa Hastanesi Acil Çıkışı 150 Metre Aşağısı - Makbule Hanım Sağlık Ocağı Karşısı",
         "telefon": "0542 140 45 00"
       },
       {
